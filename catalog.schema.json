@@ -1,0 +1,42 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/lost-boy-found/catalog.schema.json",
+  "title": "Lost Boy Found media catalog",
+  "type": "object",
+  "required": ["schemaVersion", "artist", "albumCount", "trackCount", "albums"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "artist": { "type": "string" },
+    "albumCount": { "type": "integer", "minimum": 1 },
+    "trackCount": { "type": "integer", "minimum": 1 },
+    "albums": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "artist", "artwork", "artworkIsFallback", "trackCount", "tracks"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "title": { "type": "string" },
+          "artist": { "type": "string" },
+          "artwork": { "type": "string" },
+          "artworkIsFallback": { "type": "boolean" },
+          "trackCount": { "type": "integer", "minimum": 1 },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "position", "title", "durationSeconds", "audio"],
+              "properties": {
+                "id": { "type": "string" },
+                "position": { "type": "integer", "minimum": 1 },
+                "title": { "type": "string" },
+                "durationSeconds": { "type": ["number", "null"], "minimum": 0 },
+                "audio": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
